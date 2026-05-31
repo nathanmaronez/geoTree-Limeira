@@ -1,0 +1,255 @@
+
+body { margin:0; padding:0; margin-top: 50px !important; }
+#geoMapDiv { height: calc(100vh - 40px); width: 100%; margin-top: -10px !important;}
+
+.nav-item {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+
+.navbar {
+    padding: 0 !important;
+}
+
+#streetview {
+  width: 100%;
+  height: 250px;
+  margin-top: 10px;
+  border: 1px solid var(--well-bg-color);
+}
+
+body.dark-mode .nav-title {
+  color: #e0e0e0;
+}
+
+.nav-title:hover {
+  color: #444;
+}
+
+.treeIcon {
+  background: radial-gradient(circle, #00A62A, #00360B);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-size:24px;
+  cursor: pointer;
+}
+
+.treeIcon.active {
+  background: radial-gradient(circle, #a60000, #360000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-size:24px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+div#main {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#themeToggle {
+  margin-top: 14px;
+  margin-bottom: 14px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+#sidebar{
+  position: fixed;
+  margin-top: -10px;
+  right: -320px;
+  width: 300px;
+  height: 100vh;
+  background-color: var(--main-bg-color);
+  border-left: 1px solid var(--well-bg-color);
+  padding: 15px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  transition: right 0.3s ease;
+  z-index: 1000;
+}
+
+#sidebar.active {
+  right: 0;
+}
+
+#sidebar h2 {
+  margin-top: 0;
+}
+
+#closeBtn {
+  display: inline-block;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+#geoFilterDiv {
+  position: fixed;
+  margin-top: -10px;
+  margin-left: -400px;
+  width: 300px;
+  height: 100vh;
+  border-left: 1px solid var(--well-bg-color);
+  padding: 15px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+  z-index: 1000;
+  background-color: var(--main-bg-color);
+}
+
+#geoFilterDiv.active {
+  margin-left: 0;
+}
+
+#filterBtn {
+  position: fixed;
+  margin-left: 5px;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+  z-index: 1000;
+  margin-top: 5px;
+  font-size: 18px;
+  width: 7%;
+  height: 4%;
+}
+
+.gm-title {
+  color: #333 !important;
+}
+
+#filterBtn.active {
+  margin-left: 365px;
+}
+
+#clientSettingsAnchor {
+  display: none;
+}
+
+#qrcode {
+  position: fixed;
+  top: 80px;
+  right: 50px;
+}
+
+.arvore-card {
+  margin: 10px 30px;
+  text-align: center;
+}
+
+.arvore-info {
+  font-size: 15px;
+}
+
+.arvore-fotos {
+  margin: 20px;
+}
+
+.img-fluid {
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.img-fluid:hover {opacity: 0.7;}
+
+.modalPhoto {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  padding-top: 100px;
+  left: 0;
+  margin-left: 0 !important;
+  top: 40px !important;;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+:root.dark .modalPhoto {
+  background-color: rgba(34, 34, 34, 0.9) !important;
+}
+
+.modalPhoto-content {
+  margin: auto;
+  display: block;
+  width: 400px;
+  max-width: 700px;
+}
+
+#caption {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+  text-align: center;
+  color: #ccc;
+  padding: 10px 0;
+  height: 150px;
+}
+
+.modalPhoto-content, #caption {
+  -webkit-animation-name: zoom;
+  -webkit-animation-duration: 0.6s;
+  animation-name: zoom;
+  animation-duration: 0.6s;
+}
+
+@-webkit-keyframes zoom {
+  from {-webkit-transform:scale(0)}
+  to {-webkit-transform:scale(1)}
+}
+
+@keyframes zoom {
+  from {transform:scale(0)}
+  to {transform:scale(1)}
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+  color: #bbb;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media only screen and (max-width: 700px){
+  .modal-content {
+    width: 100%;
+  }
+}
+
+.required-fields-msg {
+    display: none !important;
+}
+
+#logGrid pre {
+	border: none;
+	background: none;
+	margin: 0;
+	padding: 0 0 0 10px;
+}
+
+.ms-choice {
+    height: 30px !important;
+}
+
+#map { height: 100vh; width: 100%; margin-top: -10px; }
