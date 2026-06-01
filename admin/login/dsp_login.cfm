@@ -27,6 +27,10 @@
 
     <cf_layoutArea id="headerContent" insertafter="##nav" class="pull-right">
     </cf_layoutArea>
+
+    <cf_htmlhead>
+        <link rel="icon" type="image/x-icon" href="../images/icon.png">
+    </cf_htmlhead>
     <style>
         .form-actions{
             margin: 0;

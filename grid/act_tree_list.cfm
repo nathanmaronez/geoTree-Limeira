@@ -167,7 +167,11 @@
             <!--- Converte o JSON em struct/array --->
             <cfset dados = DeserializeJSON(apiResponse.fileContent)>
 
-            <cfset address = dados.features[1].properties.name & ", " & dados.features[1].properties.locality & ", " & dados.features[1].properties.city & ", " & dados.features[1].properties.state & ", " & dados.features[1].properties.country & ", " & dados.features[1].properties.postcode>
+            <cfset address = dados.features[1].properties.name
+                & ", " & dados.features[1].properties.city
+                & ", " & dados.features[1].properties.state
+                & ", " & dados.features[1].properties.country
+                & ", " & dados.features[1].properties.postcode>
 
             <cfset querySetCell(q, "tree_address", address, q.currentRow)>
         </cfif>

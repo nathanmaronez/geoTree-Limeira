@@ -147,24 +147,26 @@
                     WHERE	tree_id = <cfqueryparam value="#iRow.tree_id#" cfsqltype="CF_SQL_INTEGER">
                 </cfquery>
 
-                <cfif arrayLen(iRow.tree_recomended_management_id) GT 0>
-                    <cfquery name="insert_tree_recomended_management" datasource="#request.dsn#">
-                        DELETE FROM tree_recomended_management
-                            WHERE tree_recomended_management_tree_id = <cfqueryparam value="#iRow.tree_id#" cfsqltype="CF_SQL_INTEGER">;
-                    </cfquery>
-
-                    <!--- insert tree recomended manegement --->
-                    <cfloop array="#iRow.tree_recomended_management_id#" index="recomended_management_id">
+                <cfif isDefined("iRow.tree_recomended_management_id") and arrayLen(iRow.tree_recomended_management_id) GT 0>
+                    <cfif arrayLen(iRow.tree_recomended_management_id) GT 0>
                         <cfquery name="insert_tree_recomended_management" datasource="#request.dsn#">
-                            INSERT INTO tree_recomended_management(
-                                tree_recomended_management_tree_id,
-                                tree_recomended_management_id
-                            ) VALUES (
-                                <cfqueryparam value="#iRow.tree_id#" cfsqltype="CF_SQL_INTEGER">,
-                                <cfqueryparam value="#recomended_management_id#" cfsqltype="CF_SQL_INTEGER">
-                            );
+                            DELETE FROM tree_recomended_management
+                                WHERE tree_recomended_management_tree_id = <cfqueryparam value="#iRow.tree_id#" cfsqltype="CF_SQL_INTEGER">;
                         </cfquery>
-                    </cfloop>
+
+                        <!--- insert tree recomended manegement --->
+                        <cfloop array="#iRow.tree_recomended_management_id#" index="recomended_management_id">
+                            <cfquery name="insert_tree_recomended_management" datasource="#request.dsn#">
+                                INSERT INTO tree_recomended_management(
+                                    tree_recomended_management_tree_id,
+                                    tree_recomended_management_id
+                                ) VALUES (
+                                    <cfqueryparam value="#iRow.tree_id#" cfsqltype="CF_SQL_INTEGER">,
+                                    <cfqueryparam value="#recomended_management_id#" cfsqltype="CF_SQL_INTEGER">
+                                );
+                            </cfquery>
+                        </cfloop>
+                    </cfif>
                 </cfif>
 
             <cfelseif iRow.action EQ "D">

@@ -38,7 +38,7 @@ $(document).ready(function () { // Execute after the DOM is ready
 	jQuery('#treeFilterForm')
 	.on('submitend.cf_form', function(ev, data) {
         cfgrid.search('treeGrid', data);
-		$('#btnExportTreeGrid').attr('rel', 'index.cfm?fuseaction=tabela.export&' + $('#treeFilterForm').serialize());
+		$('#btnExportTreeGrid').attr('rel', 'index.cfm?fuseaction=tabela.export&export=true&' + $('#treeFilterForm').serialize());
 	})
 	.on('reset.cf_form', function() {
 		jQuery('select[multiple]').multipleSelect('uncheckAll');

@@ -1,2 +1,2 @@
 <cfset structClear(session)>
-<cflocation url="/tcc" addtoken="no">
+<cflocation url="/tcc/admin/index.cfm?fuseAction=home.login" addtoken="no">

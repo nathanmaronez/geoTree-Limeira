@@ -13,10 +13,20 @@
                         (	<cfqueryparam value="#iRow.species_name#" cfsqltype="CF_SQL_VARCHAR">,
                             <cfqueryparam value="#iRow.species_description#" cfsqltype="CF_SQL_VARCHAR">	)
                 </cfquery>
+
+                <!--- Recupera o ID gerado na inserção --->
+                <cfquery name="getNewId" datasource="#request.dsn#">
+                    SELECT species_id
+                        FROM tree_species
+                        ORDER BY species_id DESC
+                        LIMIT 1;
+                </cfquery>
+
                 <cfset LOCAL.acao = "Insert" />
                 <cfset LOCAL.dados = {
                     Nome = iRow.species_name,
-                    Descricao = iRow.species_description
+                    Descricao = iRow.species_description,
+                    ID = getNewId.species_id
                 } />
 
             <cfelseif iRow.action EQ "U">
